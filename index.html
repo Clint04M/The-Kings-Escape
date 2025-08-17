@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>The King's Escape</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Medieval+Sharp&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <div class="game-header">
+      <h1>👑 The King's Escape</h1>
+      <p class="subtitle">Guide the King to safety while avoiding enemy forces!</p>
+    </div>
+    
+    <div class="game-content">
+      <div class="game-panel">
+        <div class="stats-panel">
+          <div class="stat-box">
+            <span class="stat-label">Start</span>
+            <span class="stat-value">A1 <span class="legend-king" style="font-size: 1.1em;">♔</span></span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Goal</span>
+            <span class="stat-value">H8 <span class="legend-castle" style="font-size: 1.1em;">🏰</span></span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Enemies</span>
+            <span class="stat-value" id="enemy-count">0 <span class="legend-enemy" style="font-size: 1.1em;">♟</span></span>
+          </div>
+        </div>
+        
+        <div class="board-container">
+          <div class="board-with-notation">
+            <div class="notation-wrapper">
+              <div class="empty-corner"></div>
+              <div class="top-notation">
+                <span>A</span><span>B</span><span>C</span><span>D</span>
+                <span>E</span><span>F</span><span>G</span><span>H</span>
+              </div>
+              <div class="empty-corner"></div>
+            </div>
+            <div class="board-middle">
+              <div class="left-notation">
+                <span>8</span><span>7</span><span>6</span><span>5</span>
+                <span>4</span><span>3</span><span>2</span><span>1</span>
+              </div>
+              <div id="board">
+                <!-- BOARD WILL BE FILLED BY JAVASCRIPT -->
+              </div>
+              <div class="right-notation">
+                <span>8</span><span>7</span><span>6</span><span>5</span>
+                <span>4</span><span>3</span><span>2</span><span>1</span>
+              </div>
+            </div>
+            <div class="notation-wrapper">
+              <div class="empty-corner"></div>
+              <div class="bottom-notation">
+                <span>A</span><span>B</span><span>C</span><span>D</span>
+                <span>E</span><span>F</span><span>G</span><span>H</span>
+              </div>
+              <div class="empty-corner"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="controls">
+          <button id="simulate_button" class="btn-primary">
+            <span>⚔️ Start Simulation</span>
+          </button>
+          <button id="reset_button" class="btn-secondary">
+            <span>🔄 Reset Board</span>
+          </button>
+        </div>
+        
+        <div id="result" class="result-panel"></div>
+      </div>
+      
+      <div class="info-panel">
+        <h3>📜 Game Rules</h3>
+        <ul>
+          <li>The King (<span class="legend-king">♔</span>) starts at position A1</li>
+          <li>Must reach the castle (<span class="legend-castle">🏰</span>) at H8</li>
+          <li>Can move one square in any direction</li>
+          <li>Enemy pawns (<span class="legend-enemy">♟</span>) block the path</li>
+          <li>New enemies appear each turn</li>
+        </ul>
+        
+        <h3>🎮 Legend</h3>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-king" style="font-size: 2em;">♔</span>
+            <span>King (You)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-enemy" style="font-size: 2em;">♟</span>
+            <span>Enemy Pawn</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-castle" style="font-size: 2em;">🏰</span>
+            <span>Castle (Goal)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
